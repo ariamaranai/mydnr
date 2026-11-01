@@ -122,7 +122,7 @@
   },
   {
     "id": 10,
-    "priority": 10009986,
+    "priority": 10009989,
     "action": {
       "type": "block"
     },
@@ -182,7 +182,28 @@
   },
   {
     "id": 101,
-    "priority": 10008998,
+    "priority": 10007999,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "resourceTypes": ["main_frame"],
+      "requestMethods": ["get"],
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 102,
+    "priority": 10007999,
     "action": {
       "type": "redirect",
       "redirect": {
@@ -210,8 +231,8 @@
     }
   },
   {
-    "id": 102,
-    "priority": 10008997,
+    "id": 103,
+    "priority": 10007998,
     "action": {
       "type": "redirect",
       "redirect": {
@@ -227,7 +248,8 @@
               "refer",
               "referer_url",
               "referer_video_id",
-              "sender_device"
+              "sender_device",
+              "utm_source"
             ]
           }
         }
@@ -242,15 +264,16 @@
     }
   },
   {
-    "id": 103,
-    "priority": 10008996,
+    "id": 104,
+    "priority": 10007997,
     "action": {
       "type": "redirect",
       "redirect": {
         "transform": {
           "queryTransform": {
             "removeParams": [
-              "sub_rt"
+              "sub_rt",
+              "utm_source"
             ]
           }
         }
@@ -265,8 +288,8 @@
     }
   },
   {
-    "id": 104,
-    "priority": 10008995,
+    "id": 105,
+    "priority": 10007996,
     "action": {
       "type": "redirect",
       "redirect": {
