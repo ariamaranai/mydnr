@@ -1,29 +1,33 @@
-chrome.action.onClicked.addListener(async () => {
-  let path = "on.png";
-  chrome.declarativeNetRequest.updateEnabledRulesets({
-    [(await chrome.declarativeNetRequest.getEnabledRulesets()).length ? (path = "off.png", "disableRulesetIds") : "enableRulesetIds"]: ["0"]
-  });
-  return chrome.action.setIcon({ path });
-});
-chrome.declarativeNetRequest.onRuleMatchedDebug.addListener(async info => {
-  try {
-    return await chrome.declarativeNetRequest.setExtensionActionOptions({
+onunhandledrejection = e => e.preventDefault();
+{
+  let { action, declarativeNetRequest, runtime } = chrome;
+  runtime.onExtensionLoaded.addListener(() => (
+    declarativeNetRequest.getEnabledRulesets(rules =>
+      action.setIcon({ path: rules.length ? "on.png" : "off.png" }),
+    ),
+    action.setBadgeBackgroundColor({ color: "#500" }),
+    action.setBadgeTextColor({ color: "#fff" })
+  ));
+  action.onClicked.addListener(() =>
+    declarativeNetRequest.getEnabledRulesets(rules =>
+      rules.length
+        ? (
+          declarativeNetRequest.updateEnabledRulesets({ disableRulesetIds: ["0"] }),
+          action.setIcon({ path: "off.png" })
+        )
+        : (
+          declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: ["0"] }),
+          action.setIcon({ path: "on.png" })
+        )
+    )
+  );
+  declarativeNetRequest.onRuleMatchedDebug.addListener(info =>
+    declarativeNetRequest.setExtensionActionOptions({
       displayActionCountAsBadgeText: !0,
       tabUpdate: {
         increment: 1,
         tabId: info.request.tabId
       }
     })
-  } catch {}
-});
-{
-  let isCalled;
-  chrome.runtime.onStartup.addListener(async () =>
-    isCalled ??= (
-      chrome.action.setIcon({ path: (await chrome.declarativeNetRequest.getEnabledRulesets()).length ? "on.png" : "off.png" }),
-      chrome.action.setBadgeBackgroundColor({ color: "#500" }),
-      chrome.action.setBadgeTextColor({ color: "#fff" })
-    )
   );
 }
-chrome.runtime.onStartup.dispatch();
