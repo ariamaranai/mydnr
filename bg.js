@@ -10,15 +10,19 @@ onunhandledrejection = e => e.preventDefault();
   ));
   action.onClicked.addListener(() =>
     declarativeNetRequest.getEnabledRulesets(rules =>
-      rules.length
-        ? (
-          declarativeNetRequest.updateEnabledRulesets({ disableRulesetIds: ["0"] }),
-          action.setIcon({ path: "off.png" })
-        )
-        : (
-          declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: ["0"] }),
-          action.setIcon({ path: "on.png" })
-        )
+      action.setIcon({
+        path: {
+          rules.length
+            ? (
+              declarativeNetRequest.updateEnabledRulesets({ disableRulesetIds: ["0"] }),
+              "off.png"
+            )
+            : (
+              declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: ["0"] }),
+              "on.png"
+            )
+        }
+      })
     )
   );
   declarativeNetRequest.onRuleMatchedDebug.addListener(info =>
