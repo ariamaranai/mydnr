@@ -72,34 +72,6 @@
       "type": "block"
     },
     "condition": {
-      "resourceTypes": ["image"],
-      "requestMethods": ["get"],
-      "domainType": "firstParty",
-      "regexFilter": "^https://cdn\\.netkeiba\\.com/img.*?(?:ja/image/top|prem|bnr|_nk_|gif\\?2020|keir|top_img)",
-      "isUrlFilterCaseSensitive": false
-    }
-  },
-  {
-    "id": 7,
-    "priority": 10009992,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "resourceTypes": ["script"],
-      "requestMethods": ["get"],
-      "domainType": "firstParty",
-      "regexFilter": "^https://cdn\\.netkeiba\\.com/img(?:\\.?).*?/(?:loadFif|monthly_|user\\.act|common/js/jquery\\.touchS|get_ad_req|nk_last_logi|table_ho)",
-      "isUrlFilterCaseSensitive": true
-    }
-  },
-  {
-    "id": 8,
-    "priority": 10009991,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
       "resourceTypes": ["script"],
       "requestMethods": ["get"],
       "urlFilter": "-base-pixel.js|",
@@ -107,8 +79,8 @@
     }
   },
   {
-    "id": 9,
-    "priority": 10009990,
+    "id": 7,
+    "priority": 10009993,
     "action": {
       "type": "block"
     },
@@ -121,8 +93,8 @@
     }
   },
   {
-    "id": 10,
-    "priority": 10009989,
+    "id": 8,
+    "priority": 10009992,
     "action": {
       "type": "block"
     },
